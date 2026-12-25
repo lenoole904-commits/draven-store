@@ -447,3 +447,124 @@ shop();</script></body></html>
     });
   })();
 </script>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DRAVEN — ديو مثلج بارد</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #120408;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 26px;
+      padding: 28px 22px;
+      background: radial-gradient(circle at 50% 25%, #9b1635, #3a0714 68%, #160308 100%);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 70px rgba(0,0,0,.6);
+      text-align: center;
+    }
+    .brand {
+      letter-spacing: 5px;
+      font-size: 13px;
+      color: #f6c4d0;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .sub {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #f0d4dc;
+    }
+    .scene {
+      position: relative;
+      height: 250px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+    }
+    .can {
+      position: absolute;
+      top: 14px;
+      left: 34px;
+      width: 165px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #14532d, #4ade80 55%, #14532d);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transform: rotate(-20deg);
+      box-shadow: 0 14px 28px rgba(0,0,0,.45);
+    }
+    .glass {
+      width: 136px;
+      height: 170px;
+      margin-top: 52px;
+      border: 3px solid rgba(255,255,255,.85);
+      border-radius: 14px 14px 46px 46px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(4px);
+    }
+    .liquid {
+      position: absolute;
+      inset: 42% 0 0 0;
+      background: linear-gradient(180deg, rgba(163,230,53,.65), rgba(22,163,74,.92));
+      animation: pour 5s ease-in-out infinite alternate;
+    }
+    @keyframes pour {
+      from { inset: 76% 0 0 0; }
+      to { inset: 24% 0 0 0; }
+    }
+    .meta {
+      font-size: 13px;
+      color: #f5dce2;
+      margin-bottom: 18px;
+    }
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: #8b1530;
+      border: 2px solid rgba(255,255,255,.8);
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">DRAVEN</div>
+    <h1>ديو مثلج بارد</h1>
+    <p class="sub">برودة تحت ضوء عنابي — كوكيز بايتس 100g</p>
+
+    <div class="scene">
+      <div class="can">DEW</div>
+      <div class="glass"><div class="liquid"></div></div>
+    </div>
+
+    <div class="meta">المدة: 5 ثوانٍ • فردي 12–16 ر.س • بوكسات 4 و6</div>
+    <a class="cta" href="https://wa.me/9665XXXXXXXX?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20DRAVEN%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D9%83%D9%88%D9%83%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%8A%D8%AA%D8%B3">اطلبها الآن</a>
+  </div>
+</body>
+</html>
