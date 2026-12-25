@@ -344,9 +344,61 @@ sound=k=>{if(k==='pour'||k==='can')drinkSound()};
 const go4=go;go=i=>{const was=muted;muted=true;go4(i);muted=was};
 shop();</script></body></html>
 <section id="reviews" style="max-width:720px;margin:32px auto;padding:16px;">
-  <h3>آراء العملاء</h3>
-  <div style="border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:10px;">
-    <strong>اسم العميل</strong>
-    <p>ملاحظة بعد الطلب: التغليف مرتب والطلب وصل بسرعة.</p>
-  </div>
+  <section id="draven-reviews" style="max-width:720px;margin:32px auto;padding:18px;border:1px solid #3a1219;border-radius:14px;background:#14090c;color:#f5ecee;font-family:inherit;">
+  <h3 style="margin:0 0 12px;">آراء العملاء</h3>
+  <form id="review-form" style="display:grid;gap:10px;margin-bottom:16px;">
+    <input id="rev-name" type="text" placeholder="اسمك (اختياري)" style="padding:10px;border-radius:8px;border:1px solid #5a1b26;background:#1e0d12;color:#fff;">
+    <textarea id="rev-text" rows="3" required placeholder="اكتب رأيك أو ملاحظتك بعد الطلب..." style="padding:10px;border-radius:8px;border:1px solid #5a1b26;background:#1e0d12;color:#fff;"></textarea>
+    <button type="submit" style="padding:10px 14px;border:0;border-radius:8px;background:#8b1528;color:#fff;cursor:pointer;">نشر الرأي</button>
+  </form>
+  <div id="reviews-list" style="display:grid;gap:10px;"></div>
+</section>
+<script>
+(() => {
+  const KEY = "draven_reviews_v1";
+  const form = document.getElementById("review-form");
+  const list = document.getElementById("reviews-list");
+  if (!form || !list) return;
+
+  const load = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+  const save = (items) => localStorage.setItem(KEY, JSON.stringify(items));
+
+  const render = () => {
+    const items = load();
+    list.innerHTML = items.map(item => {
+      const div = document.createElement("div");
+      div.style.cssText = "padding:12px;border:1px solid #3a1219;border-radius:10px;background:#1c0c10;";
+      const strong = document.createElement("strong");
+      strong.textContent = item.name || "زائر";
+      const p = document.createElement("p");
+      p.style.margin = "6px 0 0";
+      p.textContent = item.text;
+      div.append(strong, p);
+      return div.outerHTML;
+    }).join("");
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("rev-name").value.trim();
+    const text = document.getElementById("rev-text").value.trim();
+    if (!text) return;
+    const items = load();
+    items.unshift({ name, text });
+    save(items);
+    form.reset();
+    render();
+  });
+
+  render();
+})();
+</script>
+<section id="draven-policy" style="max-width:720px;margin:28px auto;padding:18px;border:1px solid #3a1219;border-radius:14px;background:#14090c;color:#f5ecee;font-family:inherit;">
+  <h3 style="margin:0 0 12px;">سياسة الطلب والتنبيهات</h3>
+  <ul style="margin:0;padding-right:20px;display:grid;gap:8px;line-height:1.7;">
+    <li><strong>تجهيز الطلب:</strong> يبدأ التجهيز بعد تأكيد التفاصيل عبر الواتساب.</li>
+    <li><strong>الاستبدال والترجيع:</strong> لا يوجد استبدال أو ترجيع إلا في حال وصول منتج مختلف أو متضرر.</li>
+    <li><strong>الملاحظات الخاصة:</strong> أي تعديل أو ملاحظة بعد الطلب تُعتمد قبل الشحن فقط.</li>
+    <li><strong>التواصل:</strong> يُرجى مراجعة بيانات الطلب والتأكد منها قبل الإرسال.</li>
+  </ul>
 </section>
