@@ -401,8 +401,49 @@ shop();</script></body></html>
     <li><strong>التواصل:</strong> يُرجى مراجعة بيانات الطلب والتأكد منها قبل الإرسال.</li>
   </ul>
 </section>
-// بدلاً من:
-const glyph = '🦇';
+<script>
+  (function removeBats() {
+    const isBatEl = (el) => {
+      if (!el || el.nodeType !== 1) return false;
+      const cls = (typeof el.className === "string" ? el.className : "").toLowerCase();
+      const id = (el.id || "").toLowerCase();
+      const aria = (el.getAttribute("aria-label") || "").toLowerCase();
+      const src = (el.getAttribute("src") || "").toLowerCase();
+      return (
+        cls.includes("bat") ||
+        id.includes("bat") ||
+        aria.includes("bat") ||
+        aria.includes("خفاش") ||
+        src.includes("bat")
+      );
+    };
 
-// استبدليه بـ:
-const glyph = '✦'; // أو '✧' أو '☾'
+    const sweep = () => {
+      document.querySelectorAll("*").forEach((el) => {
+        if (isBatEl(el)) el.remove();
+      });
+    };
+
+    sweep();
+
+    // مراقبة وإزالة أي خفاش يُضاف لاحقاً عبر مؤقت أو حركة
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (isBatEl(node)) {
+            node.remove();
+          } else if (node.querySelectorAll) {
+            node.querySelectorAll("*").forEach((child) => {
+              if (isBatEl(child)) child.remove();
+            });
+          }
+        });
+      }
+    });
+
+    observer.observe(document.body || document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  })();
+</script>
