@@ -468,4 +468,29 @@ go=i=>{old(i);if(n===1)document.getElementById('media').innerHTML='<div class="d
 D.ads[1].t='ديو مثلّج';
 })();
 </script>
+<script>
+(()=>{
+// غيري هنا: [الاسم، السعر، إيموجي أو اسم صورة]
+const items=[
+['كوكيز عادي',7,'🍪'],
+['ريد فيلفت',8,'❤️'],
+['شوكولاتة',8,'🍫'],
+['مشبك العنكبوت',9,'🕸️'],
+['قلب بودرة السكر',9,'🤍'],
+];
+const pic=v=>/\.(jpe?g|png|webp)$/i.test(v)?`<img src="${v}" style="width:64px;height:64px;object-fit:cover">`:`<span style="font-size:46px">${v}</span>`;
+const box=document.createElement('section');
+box.style.cssText='max-width:480px;margin:30px auto;padding:14px;border:4px solid #c9ccd4;border-radius:28px;background:#4a0914;color:#fff;text-align:center';
+box.innerHTML=`<h2>آلة DRAVEN</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${items.map((x,i)=>`<div>${pic(x[2])}<br>${x[0]}<br>${x[1]} ر.س<br><b>رقم ${i+1}</b></div>`).join('')}</div><p class="s">اكتب رقم المنتج</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr">${['1','2','3','4','5','6','7','8','9','مسح','0','تم'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div class="t" style="height:90px;margin-top:10px;background:#000;border-radius:12px"></div>`;
+let c='';const s=box.querySelector('.s'),t=box.querySelector('.t');
+box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;
+if(k==='مسح'){c='';s.textContent='اكتب رقم المنتج';return}
+if(k!=='تم'){c=(c+k).slice(-2);s.textContent=c;return}
+const x=items[c-1];c='';if(!x){s.textContent='الرقم غلط';return}
+t.innerHTML=pic(x[2]);t.firstChild.animate([{transform:'translateY(-120px)'},{transform:'none'}],700);
+s.textContent='نزل لك '+x[0];if(typeof push==='function')push(x[0],x[1]);};
+(document.querySelector('#app main')||document.body).append(box);
+})();
+</script>
+  
   
