@@ -447,3 +447,24 @@ shop();</script></body></html>
     });
   })();
 </script>
+<script>
+(()=>{
+const st=document.createElement('style');
+st.textContent=`
+.dz{position:absolute;inset:0;background:radial-gradient(circle,#a8142a,#4a0614 55%,#14020a)}
+.dz-c{position:absolute;width:76px;height:170px;top:4%;left:calc(50% + 17px);border-radius:16px;display:grid;place-items:center;border-block:8px solid #cfd3da;background:linear-gradient(160deg,#c8f02a,#2f8f1f 55%,#0d4d14);filter:drop-shadow(0 0 20px #9dff3a);animation:dzt 6s infinite}
+.dz-c b{font-size:40px;color:#fff;transform:rotate(90deg)}
+.dz-f{position:absolute;left:calc(50% - 38px);top:calc(4% + 126px);bottom:28%;width:11px;border-radius:8px;background:#bfe83a;transform-origin:top;animation:dzf 6s infinite}
+.dz-g{position:absolute;left:calc(50% - 70px);width:140px;top:42%;height:40%;border:3px solid #e8ecf6;border-top:0;border-radius:6px 6px 30px 30px;overflow:hidden}
+.dz-g i{position:absolute;bottom:0;width:100%;background:linear-gradient(#e8ff8a,#4f8a0c);animation:dzl 6s infinite}
+.dz-g u{position:absolute;width:40px;height:40px;left:18px;bottom:10%;border:1px solid #fff;background:#fff6;border-radius:10px;rotate:18deg}
+.dz-g u+u{left:70px;bottom:24%;rotate:-25deg}
+@keyframes dzt{0%,8%,90%,100%{transform:none}22%,75%{transform:translate(-8px,12px) rotate(-112deg)}}
+@keyframes dzf{0%,20%,78%,100%{opacity:0}28%,70%{opacity:1}}
+@keyframes dzl{0%,24%,100%{height:0}72%,96%{height:82%}}`;
+document.head.append(st);
+const old=go;
+go=i=>{old(i);if(n===1)document.getElementById('media').innerHTML='<div class="dz"><div class="dz-c"><b>ديو</b></div><i class="dz-f"></i><div class="dz-g"><i></i><u></u><u></u></div></div>'};
+D.ads[1].t='ديو مثلّج';
+})();
+</script>
