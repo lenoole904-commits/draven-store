@@ -506,4 +506,20 @@ for(const g in n) if(T[g]) T[g][0]=n[g];
 shop();
 }
 </script>
+<script>
+{
+// اكتبي أسماء الأقسام اللي تبين تشيلينها
+const hide=['فمباير والقطة','اسم قسمك'];
+const t=tabs;
+tabs=()=>{
+const ok=g=>T[g]&&!hide.includes(T[g][0])&&document.getElementById('s-'+g);
+if(!ok(cur)) cur=Object.keys(T).find(ok);
+t();
+document.querySelectorAll('#nav button').forEach(b=>{
+if(hide.includes(b.textContent)) b.remove();
+});
+};
+tabs();
+}
+</script>
   
