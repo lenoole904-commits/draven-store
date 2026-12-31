@@ -537,4 +537,19 @@ if(hide.includes(b.textContent.trim())) b.remove();
 tabs();
 }
 </script>
+<script>
+{
+const hide=['قوالب البسكويت','الكوكيز الجاهز'];
+const t=tabs;
+tabs=()=>{
+const ok=g=>T[g]&&!hide.includes(T[g][0])&&document.getElementById('s-'+g);
+if(!ok(cur)) cur=Object.keys(T).find(ok);
+t();
+document.querySelectorAll('#nav button').forEach(b=>{
+if(hide.includes(b.textContent.trim())) b.remove();
+});
+};
+tabs();
+}
+</script>
   
